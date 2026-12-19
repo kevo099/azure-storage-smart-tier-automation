@@ -12,6 +12,17 @@ bounded, verified wave at a time.
 > **Part of an Azure governance suite.** The [suite overview](https://github.com/kevo099/azure-enterprise-policy-baseline/blob/main/docs/SUITE.md)
 > lists every component, which tool to use when, and the live-test evidence.
 
+> **Runtime notice:** Microsoft support for PowerShell 7.4
+> [ended on 2026-11-10](https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle).
+> Under Azure Automation's
+> [retirement policy](https://learn.microsoft.com/azure/automation/automation-runtime-retirement-policy), runbooks on a
+> retired runtime can still be created and run, but they get no security updates and may be limited to fewer
+> instances. PowerShell 7.6 runtime environments are generally available, and 7.6 is supported until 2028-11-14. The
+> template and publish helper in this repository still create and link a 7.4 runtime. **The move to 7.6 is not
+> released yet:** one read-only audit
+> [completed on 7.6](docs/LIVE-TEST-2026-10-19.md#powershell-76-compatibility) on 2026-10-19, and no write is
+> recorded on 7.6.
+
 > **Status:** 1.0 is the runbook as published in the owner's Automation account on 2026-08-24 and exercised
 > against an eight-account fixture; 1.1 is the hardening release produced by an adversarial multi-model
 > review (see [CHANGELOG.md](CHANGELOG.md) and [docs/validation.md](docs/validation.md) for exactly what
@@ -97,9 +108,9 @@ Raw subscription, tenant, principal and job identifiers and live account names a
 
 Use **Bash** on Linux, WSL, or Azure Cloud Shell (Bash), with Git, curl, jq, Python 3 and Azure CLI **2.87.0+**,
 the `automation` extension, and Bicep. The guide includes installation checks, login, explicit subscription
-selection, region/name choices and a private evidence directory. Local PowerShell **7.4** is needed only
-for the offline PowerShell tests. Azure uses a PowerShell 7.4 runtime with **Az 12.3.0** pinned; review any
-runtime/package change because it affects every linked runbook.
+selection, region/name choices and a private evidence directory. Local PowerShell **7.6** or **7.4** is
+needed only for the offline PowerShell tests. Azure uses a PowerShell 7.4 runtime with **Az 12.3.0** pinned;
+review any runtime/package change because it affects every linked runbook.
 
 Follow [the numbered Azure walkthrough](docs/replicate-in-azure.md#0-tools-source-login-and-scope) from a
 fresh source checkout. It deploys one dedicated Automation Account and nine empty storage accounts, runs
@@ -196,7 +207,7 @@ Reverting a real account from Smart is a priced migration, not this teardown.
 
 ## Local validation
 
-Run from the repository root. Install PowerShell 7.4 and PSScriptAnalyzer for the PowerShell checks;
+Run from the repository root. Install PowerShell 7.6 or 7.4 and PSScriptAnalyzer for the PowerShell checks;
 Python 3, jq and Bicep are needed for the remaining checks. Installing the analyzer downloads a package:
 
 ```bash

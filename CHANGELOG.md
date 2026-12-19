@@ -17,6 +17,9 @@ Runbook bytes are unchanged (`src/Enable-AzStorageSmartTier.ps1`, SHA-256 `ba11f
   clouds as previews. The cloud gate is unchanged: writes outside public Azure still need
   `AllowNonPublicCloud=true`, and the runbook's `UnsupportedCloud` message keeps the older preview wording until
   the next runbook release.
+- **Documentation (2026-12-19).** Microsoft support for PowerShell 7.4 ended on 2026-11-10. The README now says so
+  and states that the move to a 7.6 runtime is not released yet. The local test instructions name PowerShell 7.6 or
+  7.4. The CI step title no longer says that the runner ships 7.4; the run on 2026-12-19 used 7.6.11.
 
 Earlier changes on `main` after the v1.1.0 tag: the Automation Account Bicep, publish and ring-role helpers,
 the step-by-step walkthrough, the verified writer revocation fix and the 2026-09-06 live records.

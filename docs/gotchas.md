@@ -35,6 +35,7 @@ Read it before the first `Remediate`.
 - The runbook needs a **PowerShell 7.4 runtime environment** with the **Az** default package pinned
   (validated with 12.3.0). A Portal-created runbook may land on the legacy runtime; link it explicitly
   (`scripts/publish-runbook.sh` does) and check the runbook's `runtimeEnvironment` property.
+  Microsoft support for 7.4 ended on 2026-11-10; a 7.6 default is not released yet.
 - A fresh job can remain `Activating` beyond the walkthrough's ten-minute polling budget, without a
   start time or exception. That timeout is a local investigation checkpoint: Microsoft documents a
   30-minute start SLA for 99.9% of runbooks. Keep observing the same job ID; calling `run_job` again submits
