@@ -21,8 +21,8 @@ umask 077
 Install [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) **2.87.0 or newer**, Git, curl, jq,
 Python 3, and standard Bash tools (`diff`, `sed`, `sha256sum`). The current Automation extension needs CLI
 2.75.0 or newer; this guide uses the higher [Smart tier tooling minimum](https://learn.microsoft.com/azure/storage/blobs/access-tiers-smart#client-tooling).
-The local review used CLI 2.90.0 and Automation extension 1.0.0b2. PowerShell **7.4** is needed locally only
-for the PowerShell harness; Azure needs the runtime environment installed in step 1.
+The local review used CLI 2.90.0 and Automation extension 1.0.0b2. PowerShell **7.6** or **7.4** is needed
+locally only for the PowerShell harness; Azure needs the runtime environment installed in step 1.
 
 ```bash
 az version
@@ -153,6 +153,8 @@ objects and exclusive ownership. Do not delete another deployment's role to make
 
 The template creates a system-assigned identity, disables local authentication, creates
 `PowerShell74-SmartTier` with **Az 12.3.0**, and publishes the pinned runbook linked to that runtime.
+Microsoft support for PowerShell 7.4 ended on 2026-11-10; the README's runtime notice explains what that means.
+This guide still uses 7.4 because its write steps have been tested only there.
 
 ```bash
 az group create --name "$AA_RG" --location "$AA_REGION"

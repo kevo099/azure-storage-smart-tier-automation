@@ -17,7 +17,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Show PowerShell version (runner ships 7.4 LTS; the runbook targets the PowerShell 7.4 runtime)
+      - name: Show the runner's PowerShell version (the runbook targets the PowerShell 7.4 runtime)
         shell: pwsh
         run: $PSVersionTable.PSVersion.ToString()
 
