@@ -874,8 +874,8 @@ function Invoke-Case([object]$c) {
 $run=@($cases|ForEach-Object{Invoke-Case $_})
 $passed=@($run|Where-Object Pass).Count;$failed=$run.Count-$passed
 $hash=(Get-FileHash -LiteralPath $RunbookPath -Algorithm SHA256).Hash.ToLowerInvariant()
-$pwsh='/home/kevo/codex-debate-blob-smarttier-20260825/tools/pwsh74/pwsh'
-$rerun="$pwsh -NoProfile -File ./harness.ps1 -RunbookPath $RunbookPath -ResultsPath $ResultsPath"
+$pwsh='pwsh'
+$rerun="$pwsh -NoProfile -File ./tests/BehaviorHarness.ps1 -RunbookPath $RunbookPath -ResultsPath $ResultsPath"
 $tick=[char]96;$md=[Collections.Generic.List[string]]::new()
 $md.Add('# Enable-AzStorageSmartTier 1.1 offline behavior results');$md.Add('')
 $md.Add("Re-run: $tick$rerun$tick");$md.Add('')
